@@ -141,7 +141,7 @@ void sparkBrush() {
 
   int xPeriod = potMap(0, 50, 10) * 100;
   int yPeriod = potMap(1, 50, 10) * 100;
-  int bitmap = potMap(2, 0, 6);
+  int bitmap = min(potMap(2, 0, spark_bitmap_array_LEN), spark_bitmap_array_LEN - 1);
   int c = potMap(3, 0, 256);
 
   int x = floor(sineTime(xPeriod, 0.5) * HALFW) + HALFW;

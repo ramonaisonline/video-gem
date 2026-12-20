@@ -341,7 +341,7 @@ void reflectedLines() {
 
 // Examples that use rotational symmetry
 
-void orbitingCircles() {x
+void orbitingCircles() {
   display.fillScreen(0);
 
   int numCircles = potMap(0, 1, 16);
