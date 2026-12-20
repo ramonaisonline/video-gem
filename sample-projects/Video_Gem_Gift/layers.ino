@@ -96,7 +96,7 @@ void orbitingCircles() {
   }
 }
 
-int validWidths[8] = {4, 8, 16, 20, 40, 80};
+int validWidths[6] = {4, 8, 16, 20, 40, 80};
 
 void tiles() {
   uint8_t upperHalf = potMap(0, 0, 255);
@@ -104,7 +104,7 @@ void tiles() {
   uint16_t tileBits = upperHalf << 8 | lowerHalf;
   int color = potMap(3, 0, 255);
 
-  int blockWidth = validWidths[potMap(2, 0, 6)];
+  int blockWidth = validWidths[min(potMap(2, 0, 6), 5)];
   int bitWidth = blockWidth/4;
   int cols = W/blockWidth;
   int rows = H/blockWidth;
@@ -295,7 +295,7 @@ void sparkBrush() {
 
   int xPeriod = potMap(0, 50, 10) * 100;
   int yPeriod = potMap(1, 50, 10) * 100;
-  int bitmap = potMap(2, 0, 6);
+  int bitmap = min(potMap(2, 0, spark_bitmap_array_LEN), spark_bitmap_array_LEN - 1);
   int c = potMap(3, 0, 256);
   int scale = potMap(0, 1, 10);
 

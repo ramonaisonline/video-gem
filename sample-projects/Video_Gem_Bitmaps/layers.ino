@@ -90,7 +90,7 @@ void logoBig() {
 void randomSparks() {
   // display.fillScreen(0);
 
-  int bitmap = potMap(0, 0, 6);
+  int bitmap = min(potMap(0, 0, spark_bitmap_array_LEN), spark_bitmap_array_LEN - 1);
   int xRange = potMap(1, 0, W);
   int yRange = potMap(2, 0, H);
   int c = potMap(3, 0, 256);
@@ -144,7 +144,7 @@ void sparkBrush() {
 
   int xPeriod = potMap(0, 50, 10) * 100;
   int yPeriod = potMap(1, 50, 10) * 100;
-  int bitmap = potMap(2, 0, 6);
+  int bitmap = min(potMap(2, 0, spark_bitmap_array_LEN), spark_bitmap_array_LEN - 1);
   int c = potMap(3, 0, 256);
 
   int x = floor(sineTime(xPeriod, 0.5) * HALFW) + HALFW;
